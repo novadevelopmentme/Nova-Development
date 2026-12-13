@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOVA DEVELOPMENT – FiveM Scripts Marketplace</title>
+<meta name="description" content="NOVA DEVELOPMENT: premium FiveM scripts. Build your server. Define your world.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#050914;--bg2:#0c1628;--card:#111d33;--line:#1f3354;--tx:#f2f6ff;--mu:#9fb0cc;--pri:#087bff;--acc:#36b8ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050914}}
+:root[data-theme="dark"]{--bg:#050914}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.brand{font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px 20px;background:rgba(5,9,20,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.05em;color:var(--tx);text-decoration:none;white-space:nowrap}
+.brand img{height:34px;width:auto}.brand b{color:var(--acc);font-weight:500;font-size:12px;letter-spacing:.3em;display:block;margin-top:-4px}
+.links{display:flex;justify-content:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.links a{color:var(--mu);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:6px;white-space:nowrap}
+.links a:hover{color:var(--tx)}.links a.on{color:#fff;background:rgba(8,123,255,.25);box-shadow:inset 0 -2px var(--acc)}
+.cartbtn{background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:500;white-space:nowrap}
+.page{display:none}.page.on{display:block}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;padding:0 24px 64px;background:#050914 url(assets/banner.jpg) left center/cover no-repeat;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,20,0) 35%,rgba(5,9,20,.88) 82%,var(--bg) 100%)}
+.hero>div{position:relative;max-width:1100px;margin:0 auto;width:100%}
+h1{font-size:clamp(34px,6.5vw,68px);line-height:1.02;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.hero p{max-width:520px;color:#dbe6ff;font-size:18px;margin:12px 0 0}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:140px;border:0;border-radius:10px;padding:11px 22px;font:700 14px "Space Grotesk";letter-spacing:.04em;color:#fff;text-decoration:none;background:linear-gradient(135deg,#087bff,#36b8ff);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 8px 28px rgba(8,123,255,.5);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 12px 36px rgba(54,184,255,.65)}
+.btn.ghost{background:rgba(12,22,40,.55);backdrop-filter:blur(10px);box-shadow:0 0 0 1.5px var(--acc) inset}
+.btn.ghost:hover{background:rgba(54,184,255,.18)}
+section,.wrap{max-width:1100px;margin:0 auto;padding:44px 24px}
+h2{font-size:28px;margin-bottom:6px}.sub{color:var(--mu);margin:0 0 24px}
+.stats{display:flex;gap:36px;flex-wrap:wrap;border-block:1px solid var(--line);padding:20px 0}
+.stats strong{font:700 30px "Space Grotesk";display:block}.stats span{color:var(--mu);font-size:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+input,select,textarea{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+.tools input{flex:1;min-width:180px;width:auto}.tools select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--acc);box-shadow:0 0 22px rgba(8,123,255,.25)}
+.img{height:120px;display:grid;place-items:center;font:700 38px "Space Grotesk";color:rgba(255,255,255,.85)}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{font-size:17px}.body p{margin:0;color:var(--mu);font-size:14px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font:12px "JetBrains Mono",ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--acc)}.tag.new{background:var(--pri);color:#fff;border-color:var(--pri)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font:700 18px "Space Grotesk"}.price s{color:var(--mu);font-size:14px;font-weight:400;margin-right:6px}
+.add{background:transparent;color:var(--tx);border:1px solid var(--pri);border-radius:8px;padding:7px 14px}.add:hover{background:var(--pri)}
+.empty{color:var(--mu);padding:30px 0}
+.cats{display:flex;flex-wrap:wrap;gap:10px}.cats button{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px 14px}.cats button:hover{border-color:var(--acc)}
+.docs{display:grid;grid-template-columns:240px 1fr;gap:28px}
+.side{display:flex;flex-direction:column;gap:4px;align-self:start;position:sticky;top:80px}
+.side button{text-align:left;background:none;border:0;color:var(--mu);padding:8px 12px;border-radius:6px}.side button.on{color:#fff;background:rgba(8,123,255,.25)}
+.doc h3{font-size:24px;margin-bottom:10px}.doc p,.doc li{color:#cfdbf2}
+pre{position:relative;background:#030610;border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;font:13px/1.5 "JetBrains Mono",ui-monospace,monospace;color:#bfe3ff}
+pre button{position:absolute;top:8px;right:8px;background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:12px}
+label{display:block;font-size:14px;color:var(--mu);margin:12px 0 4px}
+.form{max-width:520px}.tk{border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:10px;background:var(--card)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:20;transform:translateX(100%);transition:transform .3s;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 20px;display:flex;flex-direction:column}
+.drawer.open{transform:none}.items{flex:1;overflow:auto;margin:16px 0}
+.item{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.item button{background:none;border:0;color:var(--mu)}
+.total{display:flex;justify-content:space-between;font:700 20px "Space Grotesk";margin-bottom:12px}
+footer{border-top:1px solid var(--line);padding:48px 24px 28px;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chips button{background:var(--bg2);color:var(--mu);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font:500 14px Inter,system-ui,sans-serif;transition:all .2s}
+.chips button:hover{color:var(--tx);border-color:var(--acc)}
+.chips button.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--pri),var(--acc));box-shadow:0 4px 18px rgba(8,123,255,.45)}
+.tools select{border-radius:999px;padding:10px 18px}.tools input{border-radius:999px;padding:10px 18px}
+.cats button,.add{border-radius:999px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+.dcard{max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px}.dcard p{color:var(--mu);margin:8px 0 18px}
+.btn.dc{background:linear-gradient(135deg,#5865f2,#7983f5);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 8px 28px rgba(88,101,242,.5)}
+.btn.dc:hover{box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 12px 36px rgba(121,131,245,.65)}
+.btn.sm{min-width:0;padding:6px 12px;font-size:12px}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(3,6,16,.7);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}.modal[hidden]{display:none}
+.mbox{max-width:460px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:26px}.mbox p{color:var(--mu)}.mbox code{font-family:'JetBrains Mono',ui-monospace,monospace;color:var(--acc);font-size:13px}
+.btn.cfx{background:linear-gradient(135deg,#f40552,#ff7a3d);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 8px 28px rgba(244,5,82,.4)}
+.i{width:1.2em;height:1.2em;flex:none}
+.links a{display:inline-flex;align-items:center;gap:6px}
+.btn{gap:8px}.cartbtn{display:inline-flex;align-items:center;gap:6px}
+.cats button,.chips button{display:inline-flex;align-items:center;gap:8px}.cats .i{color:var(--acc)}
+.img .i{width:46px;height:46px;stroke-width:1.5}
+.body h3 .i,.dcard h3 .i{margin-right:8px;vertical-align:-.2em}
+.i{transform-origin:50% 50%;transition:transform .25s,filter .25s}
+.img .i,.chips button.on .i{--ic:#fff}
+.btn .i,.cartbtn .i{--ic:#fff}
+.nl,.nr{display:flex;align-items:center;gap:8px}.nr{justify-content:flex-end}
+.cfxm,.cartic{height:16px;width:auto;vertical-align:middle}
+.hero{min-height:0!important;align-items:flex-start;background-size:100% auto!important;background-position:top center!important;padding:calc(40vw + 24px) 24px 48px}
+@media (min-width:701px){.hero{padding-top:max(calc(40vw - 90px),300px)}}
+.btn{white-space:nowrap}
+@keyframes pgin{from{opacity:0;transform:translateY(18px) scale(.995);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.page.on{animation:pgin .5s cubic-bezier(.2,.7,.2,1) both}
+.page.on .card{animation:pgin .55s cubic-bezier(.2,.7,.2,1) both}.page.on .card:nth-child(2){animation-delay:.05s}.page.on .card:nth-child(3){animation-delay:.1s}.page.on .card:nth-child(4){animation-delay:.15s}.page.on .card:nth-child(n+5){animation-delay:.2s}
+@media (prefers-reduced-motion:reduce){.page.on,.page.on .card{animation:none!important}}@media (max-width:700px){.btns .btn{padding:11px 12px;font-size:13px}}.bump .cartic,.cartbtn:hover .cartic{animation:pop .6s}
+.lang{position:relative;margin-right:4px}
+.lang>button{display:inline-flex;align-items:center;gap:6px;background:rgba(12,22,40,.7);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+.lang>button:hover{border-color:var(--acc)}
+.lang ul{list-style:none;margin:6px 0 0;padding:6px;position:absolute;left:0;top:100%;min-width:170px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.5);z-index:25}.lang ul[hidden]{display:none}
+.lang li button{display:flex;width:100%;align-items:center;gap:10px;background:none;border:0;color:var(--tx);padding:8px 10px;border-radius:8px;text-align:left}.lang li button:hover,.lang li button.on{background:rgba(8,123,255,.25)}
+.lang li b{font:500 11px 'JetBrains Mono',ui-monospace,monospace;color:var(--acc);width:22px}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.35) rotate(-14deg)}70%{transform:scale(.92) rotate(6deg)}100%{transform:scale(1)}}
+.links a:hover .i,.cats button:hover .i,.chips button:hover .i,.btn:hover .i,.cartbtn:hover .i,.card:hover .body h3 .i{animation:pop .55s}
+.links a.on .i,.bump .i{animation:pop .6s}
+.links a:hover .i,.cats button:hover .i,.btn:hover .i{filter:drop-shadow(0 0 6px rgba(54,184,255,.8))}
+.card:hover .img .i{transform:scale(1.18) rotate(-6deg)}
+@media (prefers-reduced-motion:reduce){.i{animation:none!important;transform:none!important}}
+.fwrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.fcol h4{font:400 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--mu);margin:0 0 14px}
+.fcol a{display:block;color:var(--tx);text-decoration:none;font:500 15px 'Space Grotesk',system-ui,sans-serif;padding:6px 0}.fcol a:hover{color:var(--acc)}
+.fcol .mu{color:var(--mu);font-size:14px;display:block;margin-bottom:6px}
+.fbot{max-width:1100px;margin:36px auto 0;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--mu);font-size:13px}
+@media (max-width:700px){nav{grid-template-columns:1fr auto;padding:10px 14px}.nr{grid-column:2;grid-row:1}.links{grid-column:1/-1;grid-row:2;justify-content:center;width:100%}.dcnav{display:none}.docs{grid-template-columns:1fr}.side{position:static;flex-direction:row;overflow-x:auto}.side button{white-space:nowrap}.hero{min-height:75vh;background-position:12% center}.brand span{display:none}.brand{font-size:0}.btns .btn{flex:1;min-width:0}.fwrap{grid-template-columns:1fr 1fr}.fcol:last-child{grid-column:1/-1}section,.wrap{padding:32px 16px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chips button{white-space:nowrap}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-discord" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol>
+<symbol id="i-fivem" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M4 3h16l-2 4.5H9.2V10H17l-1.9 4.3H9.2V21H4z"/><path d="M15 15.5h5V21h-5z"/></symbol>
+<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M4 15v-4l2-5h12l2 5v4zM4 15v3h3v-3m10 0v3h3v-3M6 11h12"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18"/></symbol>
+<symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></symbol>
+<symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c0-2 6-2 6 0M15 10h3M15 14h3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="1"/><path d="M12 9v11M3 13h18M12 9c-3 0-4-4-1-4 2 0 1 4 1 4zm0 0c3 0 4-4 1-4-2 0-1 4-1 4z"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h3l2.5 11h9L20 8H7M10 20h.01M17 20h.01"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h10"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 4h12l3 5-9 11L3 9zM3 9h18M9 4l3 16M15 4l-3 16"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 00-14-4L4 9M4 4v5h5M4 13a8 8 0 0014 4l2-2M20 20v-5h-5"/></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v5H4zM17 14h3v5h-3z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</g></defs></svg>
+<nav><div class="nl"><div class="lang"><button id="lgb" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><span id="lgc">EN</span></button><ul id="lgl" role="listbox" hidden></ul></div><a class="brand" href="#home"><img alt="NOVA" src="assets/logo.png"><span>NOVA<b>DEVELOPMENT</b></span></a></div>
+<div class="links" id="links"></div><div class="nr"><a class="btn dc sm dcnav" href="https://discord.gg/uEme5pYr2" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-discord"/></svg>DISCORD</a><button class="btn cfx sm" id="lb"><img class="cfxm" alt=""> CFX.RE LOGIN</button><button class="cartbtn" id="cb"><img class="cartic" alt="">Cart (<span id="cn">0</span>)</button></div></nav>
+
+<main>
+<div class="page" id="p-home">
+<header class="hero"><div><h1>BUILD YOUR SERVER.<br>DEFINE YOUR WORLD.</h1><p>Premium FiveM scripts engineered for performance, customization and quality.</p>
+<div class="btns"><a class="btn" href="#store">EXPLORE STORE</a><a class="btn ghost" href="#showcase">VIEW SHOWCASE</a></div></div></header>
+<section><div class="stats"><div><strong id="s1">0</strong><span>Products</span></div><div><strong id="s2">0</strong><span>Free resources</span></div><div><strong id="s3">0</strong><span>Latest releases</span></div></div></section>
+<section><h2>Featured</h2><p class="sub">Demo content for the prototype.</p><div class="grid" id="feat"></div></section>
+<section><h2>Categories</h2><p class="sub">Pick one to filter the store.</p><div class="cats" id="catlist"></div></section>
+<section id="whynova"><h2>Why NOVA</h2><div class="grid" id="why"></div></section>
+</div>
+
+<div class="page" id="p-store"><div class="wrap"><h2>Store</h2><p class="sub" id="catnote">Demo products. Replace with your real catalog.</p>
+<div class="chips" id="fw" role="group" aria-label="Framework"><button data-v="" class="on">All frameworks</button><button data-v="ESX">ESX</button><button data-v="QBCore">QBCore</button><button data-v="Qbox">Qbox</button><button data-v="Standalone">Standalone</button></div><div class="chips" id="pr" role="group" aria-label="Price"><button data-v="" class="on">All prices</button><button data-v="free">Free</button><button data-v="paid">Premium</button></div><div class="tools"><input id="q" type="search" placeholder="Search scripts" aria-label="Search"><select id="so" aria-label="Sort"><option value="new">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="best">Best sellers</option></select></div>
+<div class="grid" id="grid"></div></div></div>
+
+<div class="page" id="p-bundles"><div class="wrap"><h2>Bundles</h2><p class="sub">Buy several scripts together and save.</p><div class="grid" id="bgrid"></div></div></div>
+<div class="page" id="p-showcase"><div class="wrap"><h2>Showcase</h2><p class="sub">Demo videos will appear here once you upload them. Each tile will link to its product.</p><div class="grid" id="sgrid"></div></div></div>
+
+<div class="page" id="p-docs"><div class="wrap"><h2>Documentation</h2><p class="sub">Install and configure NOVA resources on your FiveM server.</p>
+<input id="dq" type="search" placeholder="Search docs" aria-label="Search docs" style="max-width:360px;margin-bottom:20px">
+<div class="docs"><div class="side" id="dside"></div><div class="doc" id="dbody"></div></div></div></div>
+
+<div class="page" id="p-support"><div class="wrap"><h2>Support</h2><p class="sub">Support is handled on our Discord server.</p><div class="dcard"><h3><svg class="i" aria-hidden="true"><use href="#i-discord"/></svg>Join the NOVA Discord</h3><p>Ask about installation, bugs, licenses or purchases and the team will help you there.</p><a class="btn dc" href="https://discord.gg/uEme5pYr2" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-discord"/></svg>JOIN DISCORD</a></div><div hidden>
+<form class="form" id="tf"><label for="ts">Subject</label><input id="ts" required maxlength="100">
+<label for="tc">Category</label><select id="tc"><option>General Support</option><option>Installation Help</option><option>Technical Issue</option><option>Purchase Issue</option><option>License Issue</option><option>Bug Report</option></select>
+<label for="tp">Priority</label><select id="tp"><option>Low</option><option selected>Normal</option><option>High</option></select>
+<label for="td">Description</label><textarea id="td" rows="4" required maxlength="1000"></textarea><div class="btns"><button class="btn" type="submit">SUBMIT TICKET</button></div></form>
+<h3 style="margin-top:32px">Your tickets</h3><div id="tl"></div></div></div></div>
+</main>
+<footer><div class="fwrap"><div class="fcol"><h4>Company</h4><a href="#store">Store</a><a href="#bundles">Bundles</a><a href="#showcase">Showcase</a><a href="#home" data-why="1">Why choose NOVA?</a></div><div class="fcol"><h4>Resources</h4><a href="#docs" data-doc="9">Frequently asked questions</a><a href="#docs" data-doc="0">Documentation</a><a href="#docs" data-doc="1">Installation guide</a><a href="#support">Support</a></div><div class="fcol"><h4>Partners</h4><div id="partners"></div></div></div><div class="fbot"><span>NOVA DEVELOPMENT is an independent development brand and is not affiliated with Rockstar Games, Cfx.re or FiveM.</span><a class="btn dc sm" href="https://discord.gg/uEme5pYr2" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-discord"/></svg>JOIN DISCORD</a></div></footer>
+
+<div class="modal" id="md" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox"><h3 id="mt"></h3><p id="mp"></p><div class="btns"><button class="btn ghost" id="mx">CLOSE</button></div></div></div>
+<aside class="drawer" id="dr" aria-label="Cart"><div class="row"><h2>Your cart</h2><button class="add" id="cl">Close</button></div><div class="items" id="items"></div><div class="total"><span>Total</span><span id="tt">$0.00</span></div><button class="btn" id="co"><img class="cartic" alt="">CHECKOUT WITH TEBEX</button></aside>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var P=[
+{id:1,n:"Nova Garage",c:"Garages & Vehicles",f:["ESX","QBCore","Qbox"],p:24.99,d:"Persistent garages with impound and vehicle sharing.",nw:1,b:88,h:210},
+{id:2,n:"Nova Dispatch",c:"Police Systems",f:["QBCore","Qbox"],p:34.99,d:"Live dispatch, units and call history for police jobs.",b:95,h:230},
+{id:3,n:"Nova Bank",c:"Banking Systems",f:["ESX","QBCore"],p:19.99,d:"Accounts, transfers and statements with an ATM interface.",b:70,h:200},
+{id:4,n:"Nova HUD",c:"HUD & UI",f:["Standalone"],p:0,d:"Lightweight, configurable HUD with themes.",nw:1,b:99,h:195},
+{id:5,n:"Nova Phone",c:"Phone Systems",f:["ESX","QBCore","Qbox"],p:39.99,d:"Contacts, messages, banking app and a gallery.",b:92,h:215},
+{id:6,n:"Nova Housing",c:"Housing Systems",f:["QBCore","Qbox"],p:29.99,d:"Buy, rent and furnish properties with keys.",b:60,h:220},
+{id:7,n:"Nova Notify",c:"Notifications",f:["Standalone"],p:0,d:"Clean toast notifications with a simple export.",b:80,h:190},
+{id:8,n:"Nova Admin",c:"Admin Tools",f:["ESX","QBCore","Qbox"],p:22.99,d:"Staff menu with spectate, reports and logs.",b:75,h:205}];
+var C=["Garages & Vehicles","Police Systems","Banking Systems","HUD & UI","Phone Systems","Housing Systems","Jobs & Activities","Inventory & Items","Documents & Identity","Notifications","Admin Tools","Maps & MLOs","Developer Tools","Free Resources"];
+var B=[{n:"NOVA Starter",ids:[4,7,3],off:.15},{n:"NOVA Advanced",ids:[1,2,3,8],off:.2},{n:"NOVA UI Collection",ids:[4,5,7],off:.15},{n:"NOVA Ultimate",ids:[1,2,3,5,6,8],off:.25}];
+function g(id){return P.filter(function(x){return x.id===id})[0]}
+function money(n){return "$"+n.toFixed(2)}
+var cat="",cart=[],tix=[];
+try{cart=JSON.parse(localStorage.getItem("nova_cart")||"[]");tix=JSON.parse(localStorage.getItem("nova_tix")||"[]")}catch(e){}
+var pages=["home","store","bundles","showcase","docs","support"];
+var COL={discord:"#7983f5",fivem:"#ff7a3d",car:"#36b8ff",shield:"#4d8dff",bank:"#3ddc97",layout:"#b388ff",phone:"#ff6bd6",home:"#ffb84d",briefcase:"#ff9e5e",box:"#5ec8ff",id:"#7be0ff",bell:"#ffd54a",gear:"#8fa3ff",map:"#3ddc97",code:"#36e0c9",gift:"#ff5d8f",cart:"#36b8ff",bag:"#36b8ff",play:"#ff6b6b",book:"#ffb84d",zap:"#ffd54a",gem:"#5ec8ff",refresh:"#3ddc97",headset:"#b388ff",globe:"#36b8ff",chev:"#9fb0cc"};
+function ic(n){if(n!=="discord")return "";return '<svg class="i" style="color:var(--ic,'+(COL[n]||"#36b8ff")+')" aria-hidden="true"><use href="#i-'+n+'"/></svg>'}
+var CI={"Garages & Vehicles":"car","Police Systems":"shield","Banking Systems":"bank","HUD & UI":"layout","Phone Systems":"phone","Housing Systems":"home","Jobs & Activities":"briefcase","Inventory & Items":"box","Documents & Identity":"id","Notifications":"bell","Admin Tools":"gear","Maps & MLOs":"map","Developer Tools":"code","Free Resources":"gift"};
+var NI={home:"home",store:"bag",bundles:"box",showcase:"play",docs:"book",support:"discord"};
+$("links").innerHTML=pages.filter(function(p){return p!=="support"}).map(function(p){return '<a href="#'+p+'" data-p="'+p+'">'+ic(NI[p])+p[0].toUpperCase()+p.slice(1)+'</a>'}).join("");
+function route(){var h=location.hash.slice(1);if(pages.indexOf(h)<0)h="home";
+pages.forEach(function(p){$("p-"+p).classList.toggle("on",p===h)});
+document.querySelectorAll(".links a").forEach(function(a){a.classList.toggle("on",a.dataset.p===h)});window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+function count(el,to){var s=0,st=Math.max(1,to/20);var t=setInterval(function(){s=Math.min(to,s+st);el.textContent=Math.round(s);if(s>=to)clearInterval(t)},40)}
+count($("s1"),P.length);count($("s2"),P.filter(function(x){return!x.p}).length);count($("s3"),P.filter(function(x){return x.nw}).length);
+function card(x){return '<article class="card"><div class="img" style="background:linear-gradient(135deg,hsl('+x.h+',70%,22%),hsl('+(x.h+30)+',80%,40%))">'+x.n.split(" ")[1][0]+'</div><div class="body"><div class="tags">'+(x.nw?'<span class="tag new">NEW</span>':'')+(x.b>=90?'<span class="tag new">BEST SELLER</span>':'')+x.f.map(function(f){return '<span class="tag">'+f+'</span>'}).join("")+'</div><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="row"><span class="price">'+(x.p?money(x.p):"Free")+'</span><button class="add" data-id="'+x.id+'">Add to cart</button></div></div></article>'}
+$("feat").innerHTML=P.filter(function(x){return x.b>=88}).slice(0,4).map(card).join("");
+$("why").innerHTML=[["Optimized performance","Resources built to stay near 0.00 ms idle.","zap"],["Premium design","Clean, consistent interfaces.","gem"],["Regular updates","Versioned releases with changelogs.","refresh"],["Dedicated support","Help from our team on Discord.","discord"]].map(function(w){return '<div class="card"><div class="body"><h3>'+ic(w[2])+w[0]+'</h3><p>'+w[1]+'</p></div></div>'}).join("");
+$("catlist").innerHTML=C.map(function(c){return '<button data-c="'+c+'">'+ic(CI[c])+c+'</button>'}).join("");
+$("catlist").onclick=function(e){var bt=e.target.closest("button");var c=bt&&bt.dataset.c;if(!c)return;cat=c;render();location.hash="store"};
+function render(){var q=$("q").value.toLowerCase(),fw=$("fw").value,pr=$("pr").value,so=$("so").value;
+var L=P.filter(function(x){return(!cat||x.c===cat||(cat==="Free Resources"&&!x.p))&&(!fw||x.f.indexOf(fw)>-1)&&(!pr||(pr==="free"?!x.p:x.p>0))&&(!q||(x.n+x.d).toLowerCase().indexOf(q)>-1)});
+L.sort(function(a,b){return so==="low"?a.p-b.p:so==="high"?b.p-a.p:so==="best"?b.b-a.b:b.id-a.id});
+$("catnote").innerHTML=cat?'Category: '+cat+' <button class="add" id="clr">Clear</button>':'Demo products. Replace with your real catalog.';
+if($("clr"))$("clr").onclick=function(){cat="";render()};
+$("grid").innerHTML=L.length?L.map(card).join(""):'<p class="empty">No scripts match these filters. Clear a filter to see more.</p>'}
+$("fw").value="";$("pr").value="";
+["fw","pr"].forEach(function(i){$(i).onclick=function(e){var b=e.target.closest("button");if(!b)return;$(i).value=b.dataset.v;[].forEach.call($(i).children,function(c){c.classList.toggle("on",c===b)});render()}});
+$("q").oninput=render;$("so").oninput=render;
+function addId(id){if(cart.indexOf(id)<0)cart.push(id);saveCart();$("dr").classList.add("open")}
+document.addEventListener("click",function(e){var id=+e.target.dataset.id;if(id)addId(id);var bi=e.target.dataset.bundle;if(bi)B[+bi].ids.forEach(function(i){if(cart.indexOf(i)<0)cart.push(i)}),saveCart(),$("dr").classList.add("open")});
+$("bgrid").innerHTML=B.map(function(b,i){var s=b.ids.reduce(function(a,id){return a+g(id).p},0),pr=s*(1-b.off);return '<article class="card"><div class="body"><h3>'+b.n+'</h3><p>'+b.ids.map(function(id){return g(id).n}).join(", ")+'</p><div class="row"><span class="price"><s>'+money(s)+'</s>'+money(pr)+'</span><span class="tag">Save '+money(s-pr)+'</span></div><button class="btn" data-bundle="'+i+'">BUY BUNDLE</button></div></article>'}).join("");
+$("sgrid").innerHTML=P.map(function(x){return '<article class="card"><div class="img" style="background:linear-gradient(135deg,hsl('+x.h+',70%,18%),hsl('+(x.h+30)+',70%,32%))">'+ic("play")+'&nbsp;No video yet</div><div class="body"><h3>'+x.n+'</h3><a class="add" style="text-align:center;text-decoration:none" href="#store" onclick="cat=\''+x.c.replace("&","&")+'\';render()">View product</a></div></article>'}).join("");
+function bump(){var c=$("cb");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}
+function saveCart(){bump();try{localStorage.setItem("nova_cart",JSON.stringify(cart))}catch(e){}drawCart()}
+function drawCart(){$("cn").textContent=cart.length;var t=0;
+$("items").innerHTML=cart.length?cart.map(function(id){var x=g(id);t+=x.p;return '<div class="item"><span>'+x.n+'</span><span>'+(x.p?money(x.p):"Free")+' <button data-r="'+id+'" aria-label="Remove '+x.n+'">Remove</button></span></div>'}).join(""):'<p class="empty">Your cart is empty. Add a script from the store.</p>';$("tt").textContent=money(t)}
+$("items").onclick=function(e){var id=+e.target.dataset.r;if(!id)return;cart=cart.filter(function(x){return x!==id});saveCart()};
+$("cb").onclick=function(){$("dr").classList.add("open")};$("cl").onclick=function(){$("dr").classList.remove("open")};
+var API="",user=null; /* set API to your backend address once nova-server.js is running */
+function modal(t,p){$("mt").textContent=t;$("mp").innerHTML=p;$("md").hidden=false}
+$("mx").onclick=function(){$("md").hidden=true};
+function call(path,body){return fetch(API+path,{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify(body||{})}).then(function(r){return r.json()})}
+function setUser(u){user=u;$("lb").innerHTML='<img class="cfxm" alt="" src="'+CFXM+'"> '+(u?esc(u):"CFX.RE LOGIN");trTree($("lb"))}
+function login(){if(!API){modal("Cfx.re login needs the backend","Login runs through Tebex. Your server creates a basket, Tebex sends the player to the FiveM (Cfx.re) sign-in and returns them here with their username. Run <code>nova-server.js</code>, then set <code>API</code> in this page to its address.");return}
+if(user)return;call("/api/login").then(function(d){location.href=d.url}).catch(function(){modal("Login failed","Could not reach the store server. Try again.")})}
+$("lb").onclick=login;
+$("co").onclick=function(){if(!cart.length){modal("Your cart is empty","Add a script from the store first.");return}
+if(!API){modal("Checkout needs the backend","Checkout is handled by Tebex. Run <code>nova-server.js</code> and set <code>API</code> in this page. Your cart is saved.");return}
+call("/api/checkout",{ids:cart}).then(function(d){if(d.url)location.href=d.url;else login()}).catch(function(){modal("Checkout failed","Could not reach the store server. Try again.")})};
+if(API)fetch(API+"/api/me",{credentials:"include"}).then(function(r){return r.json()}).then(function(d){setUser(d.username||null)}).catch(function(){});
+/* docs */
+var D=[
+["Introduction","<p>NOVA resources are standalone FiveM resources with a shared config format. This guide shows how to install one and where to change settings. Names and paths below are examples; check each product's own page for exact values.</p>"],
+["Installation","<ol><li>Download the resource from your dashboard and unzip it.</li><li>Put the folder in your server's <code>resources</code> directory.</li><li>Add it to <code>server.cfg</code> after its dependencies:</li></ol><pre>ensure oxmysql\nensure nova_garage</pre><p>Restart the server, or run <code>refresh</code> then <code>ensure nova_garage</code> in the console.</p>"],
+["Requirements","<ul><li>A recent FiveM server artifact.</li><li>A supported framework: ESX, QBCore, Qbox or standalone.</li><li>MySQL with <code>oxmysql</code> for resources that save data.</li></ul>"],
+["Configuration","<p>Open <code>config.lua</code> and set your framework and language.</p><pre>Config = {}\nConfig.Framework = 'qbcore' -- esx | qbcore | qbox | standalone\nConfig.Locale = 'en'\nConfig.Debug = false</pre>"],
+["Exports","<p>Exports let other resources call yours. Example:</p><pre>-- client or server\nlocal ok = exports['nova_garage']:IsVehicleStored(plate)</pre>"],
+["Events","<pre>-- server\nTriggerEvent('nova_garage:vehicleStored', source, plate)\n\n-- client\nRegisterNetEvent('nova_garage:notify', function(msg)\n  print(msg)\nend)</pre>"],
+["Commands","<pre>/garage        open the nearest garage\n/impound       staff: view impounded vehicles</pre>"],
+["Permissions","<p>Use ACE permissions in <code>server.cfg</code> to limit staff commands.</p><pre>add_ace group.admin command.impound allow\nadd_principal identifier.license:YOUR_LICENSE group.admin</pre>"],
+["Troubleshooting","<ul><li><b>Resource not starting:</b> check the console for a missing dependency, then run <code>ensure</code> again.</li><li><b>No database tables:</b> import the included <code>.sql</code> file.</li><li><b>UI is blank:</b> make sure the <code>html</code> folder was not renamed.</li></ul>"],
+["FAQ","<p><b>Can I edit the config?</b> Yes, config files are open.</p><p><b>Where do I get updates?</b> In your dashboard under Updates.</p><p><b>Need help?</b> Open a ticket on the Support page.</p>"]];
+var di=0;
+function drawDocs(){var q=$("dq").value.toLowerCase();var L=D.map(function(d,i){return[d,i]}).filter(function(a){return!q||(a[0][0]+a[0][1]).toLowerCase().indexOf(q)>-1});
+$("dside").innerHTML=L.map(function(a){return '<button data-d="'+a[1]+'" class="'+(a[1]===di?"on":"")+'">'+a[0][0]+'</button>'}).join("")||'<p class="empty">No matches.</p>';
+$("dbody").innerHTML='<h3>'+D[di][0]+'</h3>'+D[di][1];
+document.querySelectorAll("#dbody pre").forEach(function(p){var b=document.createElement("button");b.textContent="Copy";b.onclick=function(){var t=p.firstChild.textContent;try{navigator.clipboard.writeText(t).then(function(){b.textContent="Copied"})}catch(e){var r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Selected"}};p.appendChild(b)})}
+$("dside").onclick=function(e){var d=e.target.dataset.d;if(d===undefined)return;di=+d;drawDocs()};$("dq").oninput=drawDocs;
+/* support */
+function drawTix(){$("tl").innerHTML=tix.length?tix.map(function(t){return '<div class="tk"><b>'+t.id+'</b> '+t.s+'<br><span class="tag">'+t.c+'</span> <span class="tag">'+t.p+'</span> <span class="tag">Open</span></div>'}).join(""):'<p class="empty">No tickets yet. Fill in the form to open one.</p>'}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+$("tf").onsubmit=function(e){e.preventDefault();tix.unshift({id:"NV-"+(1000+tix.length+1),s:esc($("ts").value),c:$("tc").value,p:$("tp").value});try{localStorage.setItem("nova_tix",JSON.stringify(tix))}catch(x){}$("tf").reset();drawTix()};
+var PARTNERS=[]; /* add partners as {name:"Name",url:"https://..."} */
+$("partners").innerHTML=PARTNERS.map(function(p){return '<a href="'+p.url+'" target="_blank" rel="noopener">'+p.name+'</a>'}).join("")+'<span class="mu">'+(PARTNERS.length?'':'Partner links will appear here.')+'</span><a href="https://discord.gg/uEme5pYr2" target="_blank" rel="noopener">Become a partner</a>';
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;if(a.dataset.doc){di=+a.dataset.doc;drawDocs()}if(a.dataset.why)setTimeout(function(){$("whynova").scrollIntoView()},60)});
+var CFXM="assets/cfx.png";
+var CARTM="assets/cart.png";
+var SR={"Home":"Početna","Store":"Prodavnica","Bundles":"Paketi","Showcase":"Izlog","Docs":"Dokumentacija","Documentation":"Dokumentacija","Support":"Podrška","BUILD YOUR SERVER.":"IZGRADI SVOJ SERVER.","DEFINE YOUR WORLD.":"DEFINIŠI SVOJ SVET.","Premium FiveM scripts engineered for performance, customization and quality.":"Vrhunske FiveM skripte napravljene za performanse, prilagođavanje i kvalitet.","EXPLORE STORE":"POGLEDAJ PRODAVNICU","VIEW SHOWCASE":"POGLEDAJ IZLOG","Products":"Proizvodi","Free resources":"Besplatni resursi","Latest releases":"Najnovija izdanja","Featured":"Izdvojeno","Demo content for the prototype.":"Demo sadržaj za prototip.","Categories":"Kategorije","Pick one to filter the store.":"Izaberi jednu da filtriraš prodavnicu.","Why NOVA":"Zašto NOVA","Optimized performance":"Optimizovane performanse","Resources built to stay near 0.00 ms idle.":"Resursi napravljeni da miruju blizu 0,00 ms.","Premium design":"Vrhunski dizajn","Clean, consistent interfaces.":"Čisti i dosledni interfejsi.","Regular updates":"Redovna ažuriranja","Versioned releases with changelogs.":"Verzije sa listom izmena.","Dedicated support":"Posvećena podrška","Help from our team on Discord.":"Pomoć našeg tima na Discordu.","Demo products. Replace with your real catalog.":"Demo proizvodi. Zameni ih pravim katalogom.","All frameworks":"Svi framework-ovi","All prices":"Sve cene","Free":"Besplatno","Search scripts":"Pretraži skripte","Newest":"Najnovije","Price: low to high":"Cena: od najniže","Price: high to low":"Cena: od najviše","Best sellers":"Najprodavanije","Add to cart":"Dodaj u korpu","NEW":"NOVO","BEST SELLER":"NAJPRODAVANIJE","No scripts match these filters. Clear a filter to see more.":"Nijedna skripta ne odgovara filterima. Ukloni filter da vidiš više.","Clear":"Ukloni","Buy several scripts together and save.":"Kupi više skripti zajedno i uštedi.","BUY BUNDLE":"KUPI PAKET","Demo videos will appear here once you upload them. Each tile will link to its product.":"Demo video snimci će se pojaviti ovde kad ih otpremiš. Svaka pločica vodi na svoj proizvod.","View product":"Pogledaj proizvod","No video yet":"Još nema videa","Install and configure NOVA resources on your FiveM server.":"Instaliraj i podesi NOVA resurse na svom FiveM serveru.","Search docs":"Pretraži dokumentaciju","Support is handled on our Discord server.":"Podrška se pruža na našem Discord serveru.","Join the NOVA Discord":"Pridruži se NOVA Discordu","Ask about installation, bugs, licenses or purchases and the team will help you there.":"Pitaj za instalaciju, greške, licence ili kupovinu i tim će ti pomoći.","JOIN DISCORD":"PRIDRUŽI SE DISCORDU","Company":"Kompanija","Resources":"Resursi","Partners":"Partneri","Why choose NOVA?":"Zašto izabrati NOVA?","Frequently asked questions":"Česta pitanja","Installation guide":"Vodič za instalaciju","Partner links will appear here.":"Linkovi partnera će se pojaviti ovde.","Become a partner":"Postani partner","NOVA DEVELOPMENT is an independent development brand and is not affiliated with Rockstar Games, Cfx.re or FiveM.":"NOVA DEVELOPMENT je nezavisan brend za razvoj i nije povezan sa Rockstar Games, Cfx.re ili FiveM.","Your cart":"Tvoja korpa","Close":"Zatvori","CLOSE":"ZATVORI","Total":"Ukupno","CHECKOUT WITH TEBEX":"PLATI PREKO TEBEXA","Cart (":"Korpa (","Remove":"Ukloni","Your cart is empty. Add a script from the store.":"Korpa je prazna. Dodaj skriptu iz prodavnice.","CFX.RE LOGIN":"CFX.RE PRIJAVA","Persistent garages with impound and vehicle sharing.":"Trajne garaže sa zaplenom i deljenjem vozila.","Live dispatch, units and call history for police jobs.":"Dispečerski sistem uživo, jedinice i istorija poziva za policiju.","Accounts, transfers and statements with an ATM interface.":"Računi, transferi i izvodi sa ATM interfejsom.","Lightweight, configurable HUD with themes.":"Lagan HUD sa podešavanjima i temama.","Contacts, messages, banking app and a gallery.":"Kontakti, poruke, bankarska aplikacija i galerija.","Buy, rent and furnish properties with keys.":"Kupovina, iznajmljivanje i opremanje nekretnina sa ključevima.","Clean toast notifications with a simple export.":"Čista obaveštenja sa jednostavnim exportom.","Staff menu with spectate, reports and logs.":"Meni za osoblje sa posmatranjem, prijavama i logovima.","Garages & Vehicles":"Garaže i vozila","Police Systems":"Policijski sistemi","Banking Systems":"Bankarski sistemi","HUD & UI":"HUD i UI","Phone Systems":"Telefonski sistemi","Housing Systems":"Sistemi kuća","Jobs & Activities":"Poslovi i aktivnosti","Inventory & Items":"Inventar i predmeti","Documents & Identity":"Dokumenta i identitet","Notifications":"Obaveštenja","Admin Tools":"Admin alati","Maps & MLOs":"Mape i MLO","Developer Tools":"Alati za programere","Free Resources":"Besplatni resursi"};
+var LANGS=[["en","EN","English"],["sr","SR","Srpski"]];
+var lang="en";try{lang=localStorage.getItem("nova_lang")||"en"}catch(e){}
+function trText(n){if(!n.parentNode||n.parentNode.nodeName==="SCRIPT")return;var o=n._o!==undefined?n._o:n.nodeValue,k=o.trim();if(!SR.hasOwnProperty(k))return;n._o=o;n.nodeValue=lang==="sr"?o.replace(k,SR[k]):o}
+function trAttr(e){["placeholder","aria-label"].forEach(function(a){if(!e.hasAttribute(a))return;var k="_o_"+a,o=e[k]||e.getAttribute(a);if(SR.hasOwnProperty(o)){e[k]=o;e.setAttribute(a,lang==="sr"?SR[o]:o)}})}
+function trTree(r){var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),a=[],n;while(n=w.nextNode())a.push(n);a.forEach(trText);if(r.querySelectorAll)r.querySelectorAll("[placeholder],[aria-label]").forEach(trAttr)}
+function buildLang(){$("lgl").innerHTML=LANGS.map(function(x){return '<li><button data-l="'+x[0]+'" class="'+(x[0]===lang?"on":"")+'"><b>'+x[1]+'</b>'+x[2]+'</button></li>'}).join("")}
+function setLang(l){lang=l;try{localStorage.setItem("nova_lang",l)}catch(e){}document.documentElement.lang=l;$("lgc").textContent=l.toUpperCase();buildLang();trTree(document.body);$("lgl").hidden=true;$("lgb").setAttribute("aria-expanded","false")}
+$("lgb").onclick=function(e){e.stopPropagation();var h=$("lgl").hidden;$("lgl").hidden=!h;$("lgb").setAttribute("aria-expanded",String(h))};
+$("lgl").onclick=function(e){var b=e.target.closest("button");if(b)setLang(b.dataset.l)};
+document.addEventListener("click",function(){$("lgl").hidden=true;$("lgb").setAttribute("aria-expanded","false")});
+setTimeout(function(){document.querySelectorAll(".cfxm").forEach(function(i){i.src=CFXM});document.querySelectorAll(".cartic").forEach(function(i){i.src=CARTM});document.documentElement.lang=lang;$("lgc").textContent=lang.toUpperCase();buildLang();if(lang==="sr")trTree(document.body);new MutationObserver(function(ms){if(lang!=="sr")return;ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===3)trText(n);else if(n.nodeType===1)trTree(n)})})}).observe(document.body,{childList:true,subtree:true})},0);
+render();drawCart();drawDocs();drawTix();route();
+document.querySelectorAll("svg.i").forEach(function(s){var u=s.querySelector("use");if(u&&!s.style.color){var k=u.getAttribute("href").slice(3);if(COL[k])s.style.color="var(--ic,"+COL[k]+")"}});
+</script></body></html>
